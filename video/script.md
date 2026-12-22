@@ -310,39 +310,11 @@ visual: output logs/08_verify.log tail 12
 > The number check is important. Every results table in the readme and the report is generated from the results folder. If anyone edits a number by hand, the check fails.
 > Then I had the repo reviewed independently for test leakage, secrets and broken instructions.
 
-## How to explain it in an interview: 30 seconds
-- Small multilingual model first, LLM only when unsure
-- Trained on English only, works zero-shot on Hindi and Kannada
-- Threshold chosen on dev; final numbers on test
-- Served with Flask, gunicorn and NGINX, load-tested
-visual: none
-> If an interviewer asks you to explain the project in thirty seconds, say this.
-> I built an intent router for a voice bot. A small multilingual model, fine-tuned in PyTorch on English only, answers when it is confident. Otherwise the message goes to an LLM.
-> On Hindi and Kannada test data, the router gets {{routing.json:test_sub.pooled.router_acc|pct}} accuracy while sending only {{routing.json:test_sub.pooled.llm_share|pct}} of messages to the LLM. I served it with Flask, gunicorn and NGINX and load-tested it.
-
-## Interview questions, part 1
-- Why route instead of always using the LLM?
-- Why choose the threshold on dev and not test?
-- Why does English training work for Kannada?
-visual: none
-> Question one. Why route, instead of always using the LLM? Because most messages are easy. The small model handles them for free in milliseconds, and we pay for the LLM only on the hard ones.
-> Question two. Why choose the threshold on dev data? Because if you tune on test data, your test score is no longer an honest estimate. It looks better than reality.
-> Question three. Why does English training work for Kannada? MuRIL was pre-trained on many languages together, including translation pairs. So similar meanings get similar vectors in every language, and the English classifier partly carries over.
-
-## Interview questions, part 2
-- What does temperature scaling do?
-- What is the bottleneck when serving?
-- What would you do next?
-visual: none
-> Question four. What does temperature scaling do? It divides the scores by one number before the softmax, so the confidence matches the real accuracy. It never changes the prediction.
-> Question five. What is the bottleneck? CPU-bound model inference. Each worker answers one request at a time, so throughput is limited by the cores, not by NGINX or Flask.
-> And what next? Quantize the model to make it faster, add a little Hindi and Kannada training data, and test with real code-mixed speech.
-
 ## Summary
 - Code, results, docs and this video are all in the repository
-- README.md, FINAL_REPORT.md and docs/INTERVIEW_GUIDE.md
+- README.md and FINAL_REPORT.md
 - Every number comes from the results folder
 visual: image results/charts/architecture.png
 > That is the whole project. A small model trained on English, a big model for the hard cases, an honest threshold, and a real server.
-> The readme, the final report and the interview guide are in the repository, and every number in them comes from the results folder.
+> The readme and the final report are in the repository, and every number in them comes from the results folder.
 > Thank you for watching.

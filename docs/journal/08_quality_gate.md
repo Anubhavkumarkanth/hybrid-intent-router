@@ -2,7 +2,7 @@
 
 ## What we did
 - `make verify` = `ruff check .` + the full `pytest -q` + `scripts/check_numbers.py` (every RESULTS section in the
-  README, the final report and the interview guide must equal what `scripts/render_tables.py` would write now).
+  README and the final report must equal what `scripts/render_tables.py` would write now).
 - An independent review checked the repo against `PLAN.md` and the
   ground rules: test-set leakage, numbers not backed by `results/`, secrets in git history, broken run
   instructions, missing tests.
@@ -32,9 +32,3 @@
 
 ## Errors and fixes
 - The fresh-clone install timed out downloading PyTorch (network, not code). Fix: pip timeout + retries.
-
-## How to explain this in an interview
-1. One command, make verify, runs lint, every test and a check that the documents match the results files.
-2. I had the repo reviewed independently for test leakage, unsupported numbers and secrets; the review found labelling issues, which I fixed.
-3. The most useful catch: my "average latency" was really median-based; I now label it and report the mean too.
-4. I cloned the repo into an empty folder and followed my own README to prove the instructions work.

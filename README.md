@@ -333,7 +333,7 @@ render.yaml   the Render service (live demo)
 scripts/      render_tables.py check_numbers.py loadtest_summary.py make_diagram.py smoke_api.sh
 tests/        unit tests (data, LLM client with a fake API, model, routing, API, results, video helpers)
 results/      every number and chart in this README
-docs/         journal/ (one file per phase), INTERVIEW_GUIDE.md, research/
+docs/         journal/ (one file per phase), research/
 video/        script.md build_video.py check_video.py (tutorial.mp4 is built locally)
 ```
 

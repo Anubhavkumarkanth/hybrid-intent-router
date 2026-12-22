@@ -57,9 +57,3 @@ if conf < app.config["THRESHOLD"]:
   test, so the request body was empty and the API (correctly) returned 400. Fix: use test id `8`, and make the
   script exit with an error when an id is not found instead of sending an empty request.
 - The fallback pill on the demo page was recoloured from amber to purple (style only).
-
-## How to explain this in an interview
-1. The API has two endpoints: health for monitoring, and predict, which returns the intent, the confidence, who answered and the latency.
-2. I validate input at the boundary: empty or too-long text gets a clear 400 error, never a crash.
-3. If the LLM fails or times out, the user still gets the small model's answer, marked small_fallback.
-4. The app is built by a factory function, so tests inject a fake model and a fake LLM and run without network.

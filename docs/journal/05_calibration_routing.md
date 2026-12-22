@@ -56,9 +56,3 @@ def choose_threshold(curve, llm_only_acc, tolerance=0.01):
 ## Errors and fixes
 - No errors in this phase. The analysis needs only cached LLM answers and saved logits, so it re-runs in seconds
   without an API key or a GPU.
-
-## How to explain this in an interview
-1. I calibrated the small model with temperature scaling, so its confidence can be trusted as a probability.
-2. I wrote the threshold rule down before seeing results: fewest LLM calls while staying within one point of LLM-only accuracy on dev.
-3. I chose the threshold on dev data and applied it once to test data, so the test numbers are honest.
-4. Cost and latency use real token counts and real latencies from single API calls, not guesses.

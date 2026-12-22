@@ -49,11 +49,3 @@ make stack-down                          # nginx -s stop + kill gunicorn master
   `/health`), and the Locust request has a 30 s timeout, so a hang shows up as failures instead of "0 requests".
 - `pkill -f "gunicorn ..."` killed my own shell once (its command line contained the pattern). The Makefile
   stops gunicorn by the pid in its pid file instead.
-
-## How to explain this in an interview
-1. Flask's own server is for development, so I served the app with gunicorn worker processes behind NGINX.
-2. Inference is CPU-bound, so I used 3 processes with 4 PyTorch threads each, one thread per core, and preloaded the model before forking.
-3. NGINX runs as a normal user with a project-local config, so the whole stack starts without sudo.
-4. The load test went through NGINX with the LLM switched off, so it measured my server, not Google's API.
-5. The bottleneck is CPU inference: 41 requests per second with 0 failures on one laptop; to go faster I would quantize the model or add CPU, not add workers.
-6. My first load test hung because forked workers inherited PyTorch's thread pool from the master; I fixed it at the root and added checks so a hang can never look like success.

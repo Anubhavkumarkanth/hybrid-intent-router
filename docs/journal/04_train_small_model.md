@@ -67,10 +67,3 @@ scaler.step(optimizer); scaler.update(); scheduler.step()
    piped, so the log stayed empty until the end; fixed with `PYTHONUNBUFFERED=1` in the Makefile.
 3. A lint warning (`F821`) came from `del model` inside a function that also has a closure using `model`;
    replaced with `model = None` to free GPU memory before the CPU latency test.
-
-## How to explain this in an interview
-1. I fine-tuned MuRIL, a multilingual encoder, with my own linear head and my own PyTorch training loop.
-2. I trained only on English and picked the checkpoint with English dev accuracy, so Hindi and Kannada are true zero-shot tests.
-3. I froze the word embeddings: it fits a 4 GB GPU and keeps the shared multilingual vocabulary intact.
-4. A 30-step smoke run told me the full training would take minutes, so I did not need the smaller backup model.
-5. My first run stopped too early because the dev accuracy was still climbing, so I raised the epoch cap and let early stopping decide.

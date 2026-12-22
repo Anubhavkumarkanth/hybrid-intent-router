@@ -56,10 +56,3 @@ except _network_errors() as e:          # httpx / httpx2 TransportError, Timeout
    line, so real corruption is never hidden. Regression test: `test_cache_survives_crash_padding_but_not_corruption`.
 3. Several `503 Service Unavailable` answers from the API: handled by the existing backoff (`retry 1/5 ...`
    lines in the logs), no code change needed.
-
-## How to explain this in an interview
-1. The LLM baseline answers "what if we just send everything to the LLM?", so I can compare the router against it.
-2. I forced the LLM to answer in JSON with a fixed list of labels, and I still validate every answer.
-3. Every answer is cached by model, prompt, language and sentence id, so runs are resumable and reproducible without a key.
-4. I picked the prompt on dev data only, then measured single calls separately to get honest cost and latency.
-5. When the machine crashed mid-run, I fixed the cache so it syncs every write to disk, and added a test for it.

@@ -1019,165 +1019,25 @@ Then I had the repo reviewed independently for test leakage, secrets and broken
 instructions.
 
 256
-00:14:20,545 --> 00:14:25,923
-If an interviewer asks you to explain the project in thirty seconds, say this.
-
-257
-00:14:25,923 --> 00:14:28,750
-I built an intent router for a voice bot.
-
-258
-00:14:28,750 --> 00:14:34,404
-A small multilingual model, fine-tuned in PyTorch on English only, answers when it
-
-259
-00:14:34,404 --> 00:14:35,301
-is confident.
-
-260
-00:14:35,301 --> 00:14:37,852
-Otherwise the message goes to an LLM.
-
-261
-00:14:37,852 --> 00:14:43,437
-On Hindi and Kannada test data, the router gets 84.2% accuracy while sending only
-
-262
-00:14:43,437 --> 00:14:45,437
-11.1% of messages to the LLM.
-
-263
-00:14:45,437 --> 00:14:49,712
-I served it with Flask, gunicorn and NGINX and load-tested it.
-
-264
-00:14:50,412 --> 00:14:51,214
-Question one.
-
-265
-00:14:51,214 --> 00:14:53,869
-Why route, instead of always using the LLM?
-
-266
-00:14:53,869 --> 00:14:55,783
-Because most messages are easy.
-
-267
-00:14:55,783 --> 00:15:00,845
-The small model handles them for free in milliseconds, and we pay for the LLM only
-
-268
-00:15:00,845 --> 00:15:01,894
-on the hard ones.
-
-269
-00:15:01,894 --> 00:15:02,697
-Question two.
-
-270
-00:15:02,697 --> 00:15:04,981
-Why choose the threshold on dev data?
-
-271
-00:15:04,981 --> 00:15:10,043
-Because if you tune on test data, your test score is no longer an honest estimate.
-
-272
-00:15:10,043 --> 00:15:11,834
-It looks better than reality.
-
-273
-00:15:11,834 --> 00:15:12,760
-Question three.
-
-274
-00:15:12,760 --> 00:15:15,414
-Why does English training work for Kannada?
-
-275
-00:15:15,414 --> 00:15:20,230
-MuRIL was pre-trained on many languages together, including translation pairs.
-
-276
-00:15:20,230 --> 00:15:24,798
-So similar meanings get similar vectors in every language, and the English
-
-277
-00:15:24,798 --> 00:15:26,712
-classifier partly carries over.
-
-278
-00:15:27,412 --> 00:15:28,296
-Question four.
-
-279
-00:15:28,296 --> 00:15:30,381
-What does temperature scaling do?
-
-280
-00:15:30,381 --> 00:15:35,499
-It divides the scores by one number before the softmax, so the confidence matches
-
-281
-00:15:35,499 --> 00:15:36,636
-the real accuracy.
-
-282
-00:15:36,636 --> 00:15:38,658
-It never changes the prediction.
-
-283
-00:15:38,658 --> 00:15:39,542
-Question five.
-
-284
-00:15:39,542 --> 00:15:40,995
-What is the bottleneck?
-
-285
-00:15:40,995 --> 00:15:42,638
-CPU-bound model inference.
-
-286
-00:15:42,638 --> 00:15:47,756
-Each worker answers one request at a time, so throughput is limited by the cores,
-
-287
-00:15:47,756 --> 00:15:49,146
-not by NGINX or Flask.
-
-288
-00:15:49,146 --> 00:15:50,030
-And what next?
-
-289
-00:15:50,030 --> 00:15:55,274
-Quantize the model to make it faster, add a little Hindi and Kannada training data,
-
-290
-00:15:55,274 --> 00:15:57,612
-and test with real code-mixed speech.
-
-291
-00:15:58,312 --> 00:15:59,817
+00:14:20,545 --> 00:14:22,050
 That is the whole project.
 
-292
-00:15:59,817 --> 00:16:04,158
+257
+00:14:22,050 --> 00:14:26,391
 A small model trained on English, a big model for the hard cases, an honest
 
-293
-00:16:04,158 --> 00:16:05,837
+258
+00:14:26,391 --> 00:14:28,070
 threshold, and a real server.
 
-294
-00:16:05,837 --> 00:16:10,409
-The readme, the final report and the interview guide are in the repository, and
+259
+00:14:28,070 --> 00:14:32,642
+The readme and the final report are in the repository, and
 
-295
-00:16:10,409 --> 00:16:13,361
+260
+00:14:32,642 --> 00:14:35,594
 every number in them comes from the results folder.
 
-296
-00:16:13,361 --> 00:16:14,693
+261
+00:14:35,594 --> 00:14:36,926
 Thank you for watching.

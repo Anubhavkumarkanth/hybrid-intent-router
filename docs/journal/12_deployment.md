@@ -43,9 +43,3 @@ and came back correct.
   batches to the longest sentence, so the comparison counted padding; with padding off, all 49,563 match.
 - The Hugging Face token was saved with a note after it in the file, which gave "Invalid user token"; the upload
   script now reads only the first word.
-
-## How to explain this in an interview
-1. The free server had 512 MB, and my model needed about 1.5 GB, so I shrank it to 168 MB and measured that the answers barely changed.
-2. I cut the vocabulary to the three scripts the app supports and proved on every sentence that tokenization didn't change.
-3. Standard INT8 quantization broke the model, so I diagnosed it step by step and switched to 8-bit weight-only layers plus my own 8-bit embedding table.
-4. The live app runs without PyTorch, downloads the model with a checksum check, and caps LLM calls so a public demo can't drain the API key.

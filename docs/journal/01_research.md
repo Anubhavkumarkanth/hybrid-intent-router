@@ -22,9 +22,3 @@ Choosing the model, LLM, price and server setup from real sources (not memory) k
 - Google moved the Gemini docs from ai.google.dev to aistudio.google.com; links were updated.
 - The exact free-tier rate limits are only visible after login, so the code is built to survive 429 errors
   (backoff + resumable cache) instead of relying on a number.
-
-## How to explain this in an interview
-1. I compared two multilingual encoders using published zero-shot results; MuRIL was clearly better on Kannada.
-2. A 236M-parameter model with AdamW needs more than 4 GB of GPU memory, so I froze the word embeddings, which the MASSIVE authors also did.
-3. I chose the cheapest stable Gemini model and recorded its paid price with the date, because prices change.
-4. Every fact has a source link and the date it was checked.

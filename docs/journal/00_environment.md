@@ -27,9 +27,3 @@ git init -b main && git add .gitignore && git commit -m "Add .gitignore"
 ## Errors and fixes
 - The CUDA PyTorch download (~3 GB of wheels) was very slow and did not finish within the 10-minute tool limit.
   Fix: let it continue in the background and write code (data pipeline, LLM client, tests) in parallel.
-
-## How to explain this in an interview
-1. I started by checking the hardware, because it decides the design: 12 cores and 7.4 GB RAM limit how many model copies a server can hold.
-2. I used a virtual environment so the project's packages never mix with the system Python.
-3. The very first commit was the `.gitignore`, so the secret API key file could never be committed by accident.
-4. I logged every check to a file, so the results are evidence, not memory.

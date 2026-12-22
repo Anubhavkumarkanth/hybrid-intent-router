@@ -10,8 +10,7 @@
 - Temperature scaling, a confidence router, a threshold rule that only looks at dev data, and charts.
 - A Flask API (`/health`, `/predict`) with input checks and a fallback when the LLM fails, plus a demo page.
 - gunicorn + NGINX serving as a normal user (no sudo), and a Locust load test.
-- `make verify` (ruff, pytest and a check that the docs match `results/`), this report, the README, an
-  interview guide, and a narrated tutorial video.
+- `make verify` (ruff, pytest and a check that the docs match `results/`), this report, the README and a narrated tutorial video.
 
 ## Final results
 

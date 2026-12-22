@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-DOCS = [ROOT / "README.md", ROOT / "FINAL_REPORT.md", ROOT / "docs" / "INTERVIEW_GUIDE.md"]
+DOCS = [ROOT / "README.md", ROOT / "FINAL_REPORT.md"]
 LANG = {"en": "English", "hi": "Hindi", "kn": "Kannada", "pooled": "All 3 (pooled)"}
 
 
@@ -208,41 +208,10 @@ def _count_thresholds() -> int:
         return sum(1 for row in csv.DictReader(f) if row["split"] == "dev_sub" and row["group"] == "pooled")
 
 
-def t_pitch() -> str:
-    h = _headline()
-    if not h:
-        return "TBD"
-    return (f"\"I built an intent router for a voice bot. A small multilingual model (MuRIL), fine-tuned in plain "
-            f"PyTorch on English only, answers when it is confident; otherwise the message goes to Gemini. "
-            f"On {h['n_test']} test messages in English, Hindi and Kannada the router scored {h['router']} accuracy, "
-            f"against {h['llm']} for the LLM alone and {h['small']} for the small model alone, while sending only "
-            f"{h['share']} of messages to the LLM. That cuts the LLM cost per 1,000 messages from {h['cost_llm']} "
-            f"to {h['cost_router']} and the typical (median-based) latency from {h['lat_llm']} to "
-            f"{h['lat_router']}. I served it with Flask, gunicorn and NGINX and load-tested it at {h['rps']} "
-            f"requests per second with "
-            f"{h['fail']} failures.\"")
-
-
-def t_resume() -> str:
-    h = _headline()
-    if not h:
-        return "TBD"
-    return (f"- Software / ML resume: Built a hybrid intent router in PyTorch: a MuRIL classifier fine-tuned on "
-            f"English only reached {h['hi']} (Hindi) and {h['kn']} (Kannada) zero-shot accuracy; temperature-scaled "
-            f"confidence routing sent only {h['share']} of messages to an LLM ({h['pp']} pp accuracy vs LLM-only, "
-            f"{h['cost_cut']} lower LLM cost); served with Flask, gunicorn and NGINX at {h['rps']} requests/s "
-            f"(p95 {h['p95']}).\n"
-            f"- Data analyst resume: Compared an LLM with a small model on {h['n_test']} multilingual test "
-            f"messages; chose a routing threshold on a separate dev set from {h['n_thresholds']} candidates and "
-            f"showed the router keeps LLM-only accuracy ({h['pp']} percentage points) with {h['avoided']} fewer "
-            f"LLM calls (LLM cost per 1,000 messages {h['cost_llm']} -> {h['cost_router']}); built the charts and "
-            f"auto-generated result tables that tests check against the raw results.")
-
-
 SECTIONS = {
     "small": t_small, "llm": t_llm, "routing": t_routing, "savings": t_savings,
     "calibration": t_calibration, "loadtest": t_loadtest, "reference": t_reference,
-    "pitch": t_pitch, "resume": t_resume, "deploy": t_deploy, "hinglish": t_hinglish,
+    "deploy": t_deploy, "hinglish": t_hinglish,
 }
 MARK = re.compile(r"(<!-- RESULTS:(\w+):START -->\n)(.*?)(\n<!-- RESULTS:\2:END -->)", re.S)
 

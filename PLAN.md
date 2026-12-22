@@ -53,6 +53,6 @@ serve nginx-start nginx-stop stack-up stack-down loadtest video video-check`
 | 6 | `pytest tests/test_api.py -q` passes; `logs/06_smoke.log` has en/hi/kn curl results |
 | 7 | `curl :8080/health` via NGINX; load test 0 failures; `make stack-down` stops everything |
 | 8 | `make verify` exits 0; review findings + fixes in docs/journal/08; fresh-clone test works |
-| 9 | README, INTERVIEW_GUIDE, FINAL_REPORT exist; `make verify` passes |
+| 9 | README, FINAL_REPORT exist; `make verify` passes |
 | 10 | `make video-check` exits 0; frame review notes in docs/journal/10 |
 | 11 | final `make verify` + `make video-check` output shown |

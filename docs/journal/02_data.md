@@ -32,9 +32,3 @@ chosen.extend(rng.sample(pool, alloc[i]))                            # seeded ra
 ## Errors and fixes
 - No code errors. The S3 download was very slow at one point, so the code skips
   the download when the file is present and the hash matches.
-
-## How to explain this in an interview
-1. I used the official MASSIVE tarball and checked its SHA-256, so the data is exactly reproducible.
-2. MASSIVE sentences are translations with the same id, so I can test Hindi and Kannada on the same sentences as English.
-3. I made small fixed subsets with a seed for the LLM, because the free API tier is limited.
-4. The dev subset is only for decisions; the test subset is only for final numbers. Tests check they never overlap with each other or with train.

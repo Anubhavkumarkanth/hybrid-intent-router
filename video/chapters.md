@@ -33,7 +33,4 @@
 | 12:46 | Phase 7: NGINX without sudo |
 | 13:04 | Phase 7: the load test |
 | 13:57 | Phase 8: the quality gate |
-| 14:20 | How to explain it in an interview: 30 seconds |
-| 14:50 | Interview questions, part 1 |
-| 15:27 | Interview questions, part 2 |
-| 15:58 | Summary |
+| 14:20 | Summary |
