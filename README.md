@@ -1,6 +1,6 @@
 # Hybrid Intent Router
 
-A small model trained only on English answers 89% of English, Hindi and Kannada voice-bot messages on a CPU in about 38 ms, and keeps "send everything to the LLM" accuracy at 11% of the LLM cost.
+A small model trained only on English answers 89% of English, Hindi and Kannada voice-bot messages on a CPU in about 38 ms, and matches "send everything to the LLM" accuracy on average, at 11% of the LLM cost. It is better than the LLM in English and about 2 points behind it in Hindi and Kannada.
 
 Live demo: https://hybrid-intent-router.onrender.com (free server, so the first request after a quiet spell
 takes a few seconds while it wakes up). The API is at `/predict`, as described below.
